@@ -73,6 +73,28 @@ additive over dark scenes; for bright scenes, render a recolored version or keep
 
 For the full library: `node tools/render.mjs <category> --sheet` does a whole category.
 
+### Effect-only sprite sheets
+
+When the game draws its own units, prefer a version without a character. Keep the stock actor for previews only.
+For new, replacement and regenerated sheets, check whether the effect reads `o.actor`, especially through
+`recolor` or `shapeOf`. `--no-actor` hides the preview body, but the effect can still draw its pixels or outline.
+
+For effects such as `holy/heal` and `holy/divine-shield`, pass an empty mask and omit `pixels`. A missing or null
+actor lets `createFx` supply the stock character. For example, run this from the PixelFX root:
+
+```sh
+node tools/render.mjs holy/heal --no-actor --sheet --opts '{"actor":{"x":0,"y":0,"mask":{"w":1,"h":1,"data":[0]}}}'
+```
+
+With `renderFrames`, set `actor: false` for the preview and pass the mask object as `options.actor`.
+If the effect must follow a silhouette, use the actual game unit's mask.
+
+Before import, inspect every frame of the transparent sheet in isolation. Reject any stock pixels, silhouette,
+outline or recolor. After import, play the effect on the game's own unit and capture screenshots to check the
+pivot, occlusion and timing. If a ghost character remains, fix the export and regenerate the sheet before committing.
+
+### Timing with characters
+
 **A hit needs a body behind it.** An effect alone looks like a sticker. Effects with a character carry an `act`: when the body winds
 up, when to freeze, how the target reacts. Use it whichever way the game is built:
 
