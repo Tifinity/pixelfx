@@ -1,57 +1,119 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>pixelfx</title>
-<meta name="description" content="Pixel art effects and animations, every one a small piece of code. Play them, recolor them, export sprite sheets.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500&family=Red+Hat+Mono:wght@400;500&display=swap">
+<title>PixelFX · 像素特效库</title>
+<meta name="description" content="PixelFX 像素特效库，实时预览、调整参数、记录评价并生成精灵图。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!--BODY-->
 <header class="head">
-  <div class="title">
-    <svg class="mark" viewBox="0 0 7 7" shape-rendering="crispEdges" role="img" aria-label="Patch"><rect x="1" y="1" width="6" height="6" fill="#ffffff"/><rect x="0" y="0" width="3" height="3" fill="#f53cd1"/></svg>
-    <div>
-      <h1>pixelfx.</h1>
-      <p class="sub"><span id="count">0</span> pixel art effects, every one a small piece of code.</p>
-    </div>
+  <div class="head-in">
+    <a class="brand" href="https://patch.gg" target="_blank" rel="noopener" aria-label="PixelFX · patch.gg">
+      <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#b258fb" d="M1 18h3v-3h3v-3h4v5H8v2H5v2H1zM8 22h2v-2h2v2h-2v1H8zM1 11h3v2H1z"/>
+        <path fill="#ff66bd" d="M14 1h2v4h2v2h2v2h4v2h-4v2h-2v2h-2v4h-2v-4h-2v-2H9v-2H6V9h4V7h2V5h2zM5 4h2v2H5zM21 17h2v2h-2z"/>
+        <path fill="#fff3ff" d="M14 6h2v2h1v1h2v2h-2v1h-1v2h-2v-2h-1v-1h-2V9h2V8h1z"/>
+      </svg>
+      <span>pixelfx<span>.</span></span>
+    </a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="q" type="search" placeholder="搜索特效" title="可搜索名称、分类、标签或评价" aria-label="搜索特效、标签或评价" aria-keyshortcuts="/" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+    <nav class="links" aria-label="项目链接">
+      <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://github.com/patch-gg/pixelfx#the-skill" target="_blank" rel="noopener">Claude Code Skill ↗</a>
+    </nav>
+    <button id="export-rev" class="btn" type="button" title="复制待修改或已评价的意见为 Markdown">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>
+      <span>导出意见</span>
+    </button>
   </div>
-  <nav class="links">
-    <a href="https://github.com/patch-gg/pixelfx" target="_blank" rel="noopener">github</a>
-    <a href="https://github.com/patch-gg/pixelfx#the-skill" target="_blank" rel="noopener">claude code skill</a>
-    <a href="https://patch.gg" target="_blank" rel="noopener">patch.gg</a>
-  </nav>
 </header>
-<div class="bar">
-  <div class="bar-in">
-    <div class="chips" id="chips" role="toolbar" aria-label="Categories"></div>
-    <input id="q" type="search" placeholder="search" aria-label="Search effects" autocomplete="off">
-  </div>
+<div class="workspace">
+  <aside class="sidebar" id="sidebar">
+    <nav class="chips" id="chips" aria-label="特效分类"></nav>
+  </aside>
+  <main>
+    <div class="bar">
+      <h1><button id="categories" type="button" aria-label="选择分类" title="选择分类" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button><span id="heading">全部特效</span><span id="count" aria-live="polite"></span></h1>
+      <div class="filters">
+        <label class="review-filter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.9 5.9 6.5 1-4.7 4.5 1.1 6.4L12 17.7l-5.8 3.1 1.1-6.4-4.7-4.5 6.5-1z"/></svg>
+          <select id="rev-filter" aria-label="按评价筛选">
+            <option value="all">全部评价</option>
+            <option value="revise">待修改</option>
+            <option value="reviewed">已评价</option>
+            <option value="unreviewed">未评价</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </label>
+        <div id="sort" role="radiogroup" aria-label="排序方式">
+          <label><input type="radio" name="sort" value="category">分类</label>
+          <label><input type="radio" name="sort" value="newest">最新</label>
+          <label><input type="radio" name="sort" value="oldest">最早</label>
+        </div>
+        <button class="btn" id="density" type="button" aria-label="大图模式" aria-pressed="false" title="放大预览">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="grid"></div>
+    <div id="none" hidden>
+      <h2>没有符合条件的特效</h2>
+      <button class="btn" id="reset" type="button">清除筛选</button>
+    </div>
+  </main>
 </div>
-<main id="grid"></main>
-<p class="empty" id="none" hidden>Nothing matches that. Try fire, slash or loop.</p>
 <dialog class="detail" id="detail" aria-labelledby="d-name">
+  <header class="detail-head">
+    <div class="detail-title"><h2 id="d-name"></h2><div id="d-id"></div></div>
+    <button class="btn" id="d-prev" type="button" title="上一个 (←)" aria-label="上一个"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <span id="d-index"></span>
+    <button class="btn" id="d-next" type="button" title="下一个 (→)" aria-label="下一个"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="btn" id="d-close" type="button" title="关闭 (Esc)" aria-label="关闭" autofocus><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </header>
   <div class="sheet">
-    <div>
-      <div class="big"><canvas id="big"></canvas><button class="close" id="d-close" type="button">close</button></div>
+    <div class="preview">
+      <div class="big"><canvas id="big"></canvas></div>
+      <div class="controls">
+        <div class="row playback">
+          <button class="btn" id="d-play" type="button">暂停</button>
+          <button class="btn" id="d-again" type="button" title="重播" aria-label="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 7"/></svg></button>
+          <span id="d-speed" class="row" role="group" aria-label="播放速度"></span>
+          <button class="btn" id="d-make" type="button">生成精灵图</button>
+        </div>
+        <div class="row" id="d-variants" role="group" aria-label="效果版本" hidden></div>
+        <div class="row"><span>背景</span><div id="d-bg" class="row"></div></div>
+        <div class="row"><span>色板</span><select class="btn" id="d-pal" aria-label="色板"></select><button class="btn" id="d-seed" type="button">换种子</button>
+          <button class="btn" id="d-flip" type="button">镜像</button><button class="btn" id="d-actor" type="button">角色</button>
+        </div>
+      </div>
     </div>
     <div class="info">
-      <h2 id="d-name"></h2>
-      <div class="id" id="d-id"></div>
       <p id="d-desc"></p>
       <dl class="facts" id="d-facts"></dl>
-      <div class="controls">
-        <div class="row"><label>play</label><button class="btn" id="d-play" type="button">pause</button><button class="btn" id="d-again" type="button">again</button><span id="d-speed" class="row"></span></div>
-        <div class="row"><label>backdrop</label><span id="d-bg" class="row"></span></div>
-        <div class="row"><label>palette</label><select class="btn" id="d-pal" aria-label="Palette"></select><button class="btn" id="d-seed" type="button">new seed</button></div>
-        <div class="row"><label>show</label><button class="btn" id="d-flip" type="button">mirror</button><button class="btn" id="d-actor" type="button">character</button><button class="btn" id="d-make" type="button">sprite sheet</button></div>
-      </div>
-      <div class="code-head"><span>use it</span><span><a id="d-src" target="_blank" rel="noopener">source</a> · <button class="btn" id="d-copy" type="button">copy</button></span></div>
-      <pre id="d-code"></pre>
+      <section class="review-box" aria-label="评价与修改意见">
+        <div class="rev-head"><h3>评价与修改意见</h3><span id="d-rev-state" role="status"></span></div>
+        <div class="row"><span>评分</span><div class="stars" id="d-stars"></div></div>
+        <div class="row"><span>状态</span><div class="row" id="d-status"></div></div>
+        <textarea id="d-note" rows="3" aria-label="修改意见" placeholder="记录帧数、节奏、配色或修改建议…"></textarea>
+        <div class="rev-actions">
+          <button class="btn" id="d-rev-clear" type="button">清空</button>
+          <button class="btn primary" id="d-rev-save" type="button">保存</button>
+        </div>
+      </section>
+      <details class="code">
+        <summary>接入代码</summary>
+        <div class="code-head"><a id="d-src" target="_blank" rel="noopener">源文件 ↗</a><button class="btn" id="d-copy" type="button">复制代码</button></div>
+        <pre id="d-code"></pre>
+      </details>
     </div>
     <div class="sheetout" id="d-sheet"></div>
   </div>

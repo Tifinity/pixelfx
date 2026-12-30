@@ -4,7 +4,7 @@
 
 # pixelfx.
 
-**<!-- count -->265<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
+**<!-- count -->412<!-- /count --> pixel art effects and animations, every one a small piece of code.** Fire,
 explosions, magic, weather, UI, pickups, critters and more. Play them live, recolor and mirror them, drop them into
 a browser game, or export sprite sheets for any engine. Plus a Claude Code skill that makes new ones the way a
 picky pixel artist would: draft, render, look, refine.
@@ -27,26 +27,26 @@ the idea at library scale, with a skill to keep going.
 <!-- catalog -->
 | category | effects | some of them |
 |---|---|---|
-| **moves** | 12 | arrow shot, dash strike, earth stomp, fireball throw, ground pound, holy smite… |
-| **fire** | 12 | brazier, campfire, candle, fire breath, fire ring, fire tornado… |
+| **moves** | 43 | 盗公子埃伯尔的钩爪, 大切断, 亚芬 · 斧击, arrow shot, 五月雨箭, 战斗 · 斧… |
+| **fire** | 29 | 炸裂爆药, blazing crescent, brazier, campfire, candle, cinder moths… |
 | **explosions** | 14 | barrel explosion, big explosion, cartoon pow, directional fire burst, dirt explosion, fire lance burst… |
-| **water** | 17 | bubbles, drip, fan sweep, fountain, geyser, hydro shock… |
-| **ice** | 10 | blizzard vortex, freeze, frost breath, frost nova, ice crystal, ice lance… |
+| **water** | 28 | abyss anchor, aqua prison, bubble barrage, bubbles, 洞窟 · 远瀑, drip… |
+| **ice** | 12 | blizzard vortex, freeze, frost breath, frost nova, ice crystal, ice lance… |
 | **lightning** | 11 | ball lightning, chain lightning, charge up, electrified, lightning strike, plasma ball… |
 | **sci-fi** | 12 | emp blast, energy core, force field, glitch, hologram, jetpack… |
 | **melee** | 12 | claw swipe, dagger flurry, double slash, hammer smash, heavy cleave, scythe reap… |
-| **impacts** | 16 | axe body hit, blunt hit, bullet impact, critical hit, dagger body hit, ground slam… |
+| **impacts** | 19 | axe body hit, blunt hit, bullet impact, 命中 · 反光与色散, critical hit, dagger body hit… |
 | **projectiles** | 13 | arrow, bullet tracer, cannon shot, energy disc, signal flare, homing missile… |
-| **spawn & death** | 10 | coin drop, disintegrate, dissolve burn, egg hatch, poof, respawn beam… |
-| **arcane** | 12 | arcane beam, arcane missiles, arcane orb, blink in, blink out, magic circle cast… |
-| **holy** | 11 | aegis ring, blessing, divine shield, feather burst, halo, heal… |
-| **shadow** | 12 | black hole, curse, dark explosion, eclipse, grasping hands, hex sigil… |
-| **status** | 19 | blaze, bleeding, burning, charmed, confused, cursed… |
-| **nature** | 13 | acid splash, boulder, earth spike, healing bloom, leaf storm, poison cloud… |
-| **weather** | 12 | aurora, blizzard, cherry blossoms, clouds, falling leaves, fireflies… |
-| **ui** | 12 | achievement, coin collect, combo counter, confetti, countdown, crit number… |
+| **spawn & death** | 15 | 召集士兵, coin drop, disintegrate, dissolve burn, egg hatch, 士兵退场… |
+| **arcane** | 25 | arcane beam, arcane missiles, arcane orb, astral comets, 蝙蝠, blink in… |
+| **holy** | 25 | aegis ring, 圣火神爱尔福林克的指引, blessing, bp恢复的石榴, divine shield, 灵药公德塔的恩惠… |
+| **shadow** | 18 | 集中注意力, black hole, curse, dark explosion, eclipse, grasping hands… |
+| **status** | 36 | armor guard, 强化魔法, 增幅, blaze, bleeding, 黑暗 · 墨雾… |
+| **nature** | 17 | acid splash, boulder, earth spike, gale vortex, healing bloom, leaf storm… |
+| **weather** | 15 | aurora, blizzard, 洞窟 · 浮光, 礼堂 · 窗光与浮尘, cherry blossoms, clouds… |
+| **ui** | 30 | achievement, 行动名提示, 异常状态 · 图标点亮, 战斗结果 · 计数, bp 增加, 击破奖励… |
 | **pickups** | 13 | chest open, coin spin, coin spiral sparkle, coin star pop, collect burst, crystal shard… |
-| **transitions** | 10 | blinds, burn away, crt off, diamond wipe, glitch wipe, iris… |
+| **transitions** | 13 | 施法 · 场景压暗, blinds, burn away, crt off, diamond wipe, glitch wipe… |
 | **critters** | 12 | bat, bird, butterfly, eyeball, fish school, flying skull… |
 <!-- /catalog -->
 

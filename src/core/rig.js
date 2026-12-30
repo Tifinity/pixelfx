@@ -264,6 +264,18 @@ const haft = (T, from, to, a, d, r = 0.8) => {
 };
 export const WEAPONS = {
   // the fist is at i = 0; `two` is where the other hand goes; `across`: the handle lies across the weapon's length
+  // A kite shield seen edge-on, with its boss projecting beyond the rim.
+  shield: { draw(T) {
+    for (let y = -11; y <= 13; y += 0.5) {
+      const w = 3.6 - Math.max(0, y - 2) * 0.29 - Math.max(0, -y - 8) * 0.6;
+      for (let x = -w; x <= w; x += 0.5) {
+        const edge = Math.abs(x) > w - 0.9 || y < -10 || y > 11;
+        const c = edge ? (x > 0 && y < 5 ? STEEL.a : STEEL.d) : x < 0 ? STEEL.darkD : STEEL.dark;
+        T(x + 3, y, c);
+      }
+    }
+    for (let y = -3; y <= 3; y++) for (let x = 4; x <= 8 - Math.abs(y); x++) T(x, y, y < 0 ? STEEL.gold : STEEL.goldD, -1);
+  } },
   sword: { two: -4.4, draw(T, q) {
     const end = q.two ? -6.5 : -2.6;
     haft(T, end, 2.2, STEEL.grip, STEEL.gripD);
@@ -287,6 +299,21 @@ export const WEAPONS = {
     haft(T, -18, 36, STEEL.wood, STEEL.woodD, 0.5);
     blade(T, 36, 11, 2);
     for (let k = -2.4; k <= 2.4; k += 0.4) T(36, k, STEEL.goldD);
+  } },
+  // A single-bit battle axe. The beard flares back toward the haft.
+  axe: { two: -6, draw(T) {
+    haft(T, -9, 24, STEEL.wood, STEEL.woodD, 1.1);
+    haft(T, -6, 2, STEEL.grip, STEEL.gripD, 1.2);
+    for (let j = -4; j <= 10; j += 0.4) {
+      const v = Math.max(0, j / 10);
+      for (let i = 18 - 8 * v * v; i < 24 + 1.8 * v; i += 0.4) {
+        const edge = j + (i - 19) ** 2 * 0.055;
+        if (edge > 10) continue;
+        const c = edge > 8.6 ? STEEL.hi : edge > 7.4 ? STEEL.a : Math.abs(j) < 1.4 ? STEEL.goldD : i < 20 ? STEEL.d : STEEL.b;
+        T(i, j, c, 0.85);
+        T(i, j, c, -0.85);
+      }
+    }
   } },
   hammer: { two: -7, draw(T) {
     for (const lift of [-0.8, 0, 0.8]) for (let i = -10; i <= 18; i += 0.4) for (let k = -0.8; k <= 0.81; k += 0.4) T(i, k, k > 0.1 ? STEEL.woodD : STEEL.wood, lift);
