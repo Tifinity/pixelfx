@@ -116,7 +116,7 @@ splashes, falls, fountains, waves.
 
 | effect | id | | size | what it does |
 |---|---|---|---|---|
-| Abyss anchor | `water/abyss-anchor` | one-shot 2.6s | 264×232 | A giant spectral anchor of deep-sea water plummets on a bubbling chain, slamming into twin splash wings, mist billows and booming ripples before melting into foam. |
+| Abyss anchor | `water/abyss-anchor` | one-shot 2.6s | 264×272 | A giant spectral anchor of deep-sea water plummets on a bubbling chain, slamming into twin splash wings, mist billows and booming ripples before melting into foam. |
 | Aqua prison | `water/aqua-prison` | one-shot 2.75s | 224×160 | A ripple erupts into a shimmering sphere of swirling water that floats upward, holding its captive before bursting into a crown of droplets and mist. |
 | Bubble barrage | `water/bubble-barrage` | one-shot 2.65s | 248×128 | A curving volley of iridescent water bubbles floats outward, wobbling and shining before popping one by one into glinting rings, stars and beads. |
 | Bubbles | `water/bubbles` | loop 4s | 104×112 | Bubbles stream up from a vent of pebbles, wobbling and swelling as they rise, flare as they cross shafts of light from the surface, then dome up and pop there. |

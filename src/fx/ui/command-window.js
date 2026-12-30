@@ -78,7 +78,7 @@ const held = new WeakMap();
 export function draw(painter, t, o) {
   const p = readable(painter), C = fit(o.palette, 7), f = frame(t);
   const still = (f >= 6 && f < 20) || (f >= 27 && f < 58) || (f >= 65 && f <= 88);
-  if (!o.formula || o.skills || !still || p.fade !== 1 || p.sn || p.cs !== 1 || p.C.length > 180000)
+  if (o.skills || !still || p.fade !== 1 || p.sn || p.cs !== 1 || p.C.length > 180000)
     return menu(p, C, f, o);
   for (let i = 0; i < p.C.length; i++) if (p.C[i]) return menu(p, C, f, o);
   const phase = f < 20 ? (f < 13 ? 5 : 13) : f < 58 ? (f < 40 ? 27 : Math.min(48, Math.floor(f))) :

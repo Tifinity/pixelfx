@@ -10,7 +10,7 @@ export const meta = {
   name: "Abyss anchor",
   desc: "A giant spectral anchor of deep-sea water plummets on a bubbling chain, slamming into twin splash wings, mist billows and booming ripples before melting into foam.",
   tags: ["water", "anchor", "abyss", "slam", "heavy", "aoe", "spell", "ground", "one-shot"],
-  size: [264, 232],
+  size: [264, 272],
   origin: [132, 198],
   duration: D,
   loop: false,
